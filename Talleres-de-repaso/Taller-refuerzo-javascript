@@ -1,0 +1,263 @@
+# Trabajo de refuerzo: fundamentos de JavaScript
+
+Este trabajo te ayudará a repasar la entrada y salida de información, el uso de variables, los tipos de datos y las conversiones en JavaScript.
+
+Resuelve los ejercicios en orden. Antes de ejecutar cada programa, intenta anticipar su resultado.
+
+## Indicaciones
+
+- Ejecuta los ejercicios en el navegador, donde puedes utilizar `prompt()`.
+- Revisa los resultados en la consola con `console.log()`.
+- Utiliza nombres de variables claros.
+- Agrega comentarios para explicar tu código.
+- En los ejercicios numéricos, introduce valores sin símbolos de moneda ni separadores de miles.
+
+## 1. De PSeInt a JavaScript
+
+En PSeInt utilizamos `Escribir` para presentar mensajes y `Leer` para recibir información:
+
+```text
+Algoritmo Saludo
+    Definir nombre Como Caracter;
+
+    Escribir "¿Cómo te llamas?";
+    Leer nombre;
+
+    Escribir "Hola ", nombre;
+FinAlgoritmo
+```
+
+En JavaScript podemos realizar la misma tarea así:
+
+```javascript
+const nombre = prompt("¿Cómo te llamas?");
+console.log(`Hola ${nombre}`);
+```
+
+**Actividad:** escribe un programa que pregunte tu comida favorita y muestre un mensaje con la respuesta.
+
+Ejemplo:
+
+```text
+Tu comida favorita es la pizza.
+```
+
+## 2. Entrada y salida de información
+
+Recuerda:
+
+- `prompt()` presenta una pregunta y recibe una respuesta.
+- `console.log()` muestra información en la consola.
+- Al aceptar una respuesta, `prompt()` devuelve texto.
+- Al cancelar, devuelve `null`.
+
+**Actividad:** solicita el nombre, la edad y la ciudad de una persona. Después, muestra un mensaje como este:
+
+```text
+Hola Ana, tienes 15 años y vives en Bogotá.
+```
+
+En este ejercicio puedes conservar la edad como texto, porque solo vas a mostrarla.
+
+## 3. Variables con let y const
+
+Utiliza `let` cuando necesites reasignar un valor y `const` cuando no lo vayas a reasignar.
+
+```javascript
+let puntos = 10;
+puntos = 20;
+
+const nombreJugador = "Ana";
+
+console.log(nombreJugador);
+console.log(puntos);
+```
+
+**Actividades:**
+
+1. Declara una variable con tu nombre usando `const`.
+2. Declara una variable `puntos` con el valor `0` usando `let`.
+3. Cambia el valor de `puntos` a `15`.
+4. Muestra ambas variables.
+5. Explica por qué utilizaste `let` para los puntos.
+
+**Recuerda:** cuando actualizas una variable que ya existe, no vuelves a escribir `let`.
+
+## 4. Nombres de variables
+
+Los nombres no pueden contener espacios, comenzar con un número ni ser palabras reservadas. JavaScript distingue mayúsculas de minúsculas.
+
+**Actividad:** identifica cuáles nombres son válidos y corrige los que no lo sean:
+
+```text
+nombreUsuario
+2edad
+precio producto
+cantidadTotal
+nombre_usuario
+```
+
+Después, escribe nombres adecuados para guardar:
+
+- El precio de un producto.
+- La cantidad de estudiantes.
+- El nombre de un jugador.
+
+## 5. Tipos de datos y typeof
+
+Repasa estos tipos:
+
+| Tipo | Representa | Ejemplo |
+|---|---|---|
+| `string` | Texto | `"Hola"` |
+| `number` | Números | `25` |
+| `boolean` | Valores de verdad | `true` o `false` |
+
+El operador `typeof` permite consultar el tipo de un valor:
+
+```javascript
+console.log(typeof "Hola"); // "string"
+console.log(typeof 25);     // "number"
+console.log(typeof true);   // "boolean"
+```
+
+**Actividad:** identifica el tipo de cada valor antes de comprobarlo con `typeof`:
+
+```javascript
+"123"
+123
+false
+"false"
+12.5
+"JavaScript"
+```
+
+**Pregunta:** ¿por qué `"123"` y `123` tienen tipos diferentes?
+
+## 6. Conversión de texto a número
+
+Para hacer cálculos con una respuesta de `prompt()`, puedes convertirla con `Number()`:
+
+```javascript
+const entrada = prompt("Escribe un número");
+const numero = Number(entrada);
+
+console.log(numero + 1);
+```
+
+**Actividad:** solicita dos números y muestra:
+
+1. La suma.
+2. La resta.
+3. La multiplicación.
+
+Prueba con `8` y `2`. Los resultados deben ser `10`, `6` y `16`.
+
+## 7. Conversión implícita y explícita
+
+La conversión **implícita** ocurre automáticamente durante una operación. La conversión **explícita** ocurre cuando utilizamos una función como `Number()`.
+
+```javascript
+"5" + 2         // "52"
+Number("5") + 2  // 7
+```
+
+En el primer caso, `+` une textos. En el segundo, suma números.
+
+**Actividad:** predice el resultado y su tipo antes de ejecutar:
+
+```javascript
+"10" + 5
+Number("10") + 5
+"10" - 5
+"3" + "4"
+Number("3") + Number("4")
+```
+
+Explica con tus palabras por qué el primer resultado es diferente del segundo.
+
+## 8. Plantillas de texto
+
+Las plantillas utilizan comillas invertidas y `${...}` para insertar valores en un mensaje:
+
+```javascript
+const nombre = "Ana";
+const edad = 15;
+
+console.log(`Hola ${nombre}, tienes ${edad} años.`);
+```
+
+**Actividad:** solicita el nombre de un estudiante y su materia favorita. Muestra ambas respuestas en una sola plantilla de texto.
+
+Después, transforma esta concatenación en una plantilla:
+
+```javascript
+console.log("El producto " + producto + " cuesta " + precio);
+```
+
+## 9. Ejercicio integrador: calcular una compra
+
+En este ejercicio reunirás los temas anteriores.
+
+Escribe un programa que:
+
+1. Pregunte el nombre del producto.
+2. Solicite su precio por unidad.
+3. Solicite la cantidad de unidades.
+4. Convierta el precio y la cantidad a números.
+5. Calcule el total.
+6. Muestre un resumen con una plantilla de texto.
+
+La operación es:
+
+```javascript
+const total = precio * cantidad;
+```
+
+Si el producto es un cuaderno, su precio es `5000` y compras `3` unidades, debes obtener:
+
+```text
+Producto: cuaderno
+Cantidad: 3
+Total a pagar: 15000
+```
+
+Para esta versión, supone que el usuario introduce datos numéricos válidos.
+
+**Preguntas de repaso:**
+
+- ¿Qué variables contienen texto?
+- ¿Qué variables contienen números?
+- ¿Por qué utilizaste `Number()`?
+- ¿Cuáles variables declaraste con `const`?
+- ¿Qué ocurriría si intentaras sumar entradas de texto sin convertirlas?
+
+## 10. Refuerzo adicional: entradas incorrectas
+
+Observa estos resultados:
+
+```javascript
+Number("hola"); // NaN
+Number("");     // 0
+Number(null);   // 0
+```
+
+`NaN` indica que la conversión no produjo un número válido. Puedes detectarlo con `Number.isNaN()`.
+
+Una respuesta vacía o una cancelación deben revisarse antes de convertirlas, porque `Number()` las convierte en cero.
+
+**Actividad de análisis:** explica por qué un programa debería comprobar los datos antes de calcular el total de una compra.
+
+
+## Lista de revisión
+
+- [ ] Utilizo `prompt()` y `console.log()`.
+- [ ] Diferencio `Leer` y `Escribir` en PSeInt.
+- [ ] Entiendo cuándo utilizar `let` y `const`.
+- [ ] Escribo nombres de variables válidos.
+- [ ] Reconozco `string`, `number` y `boolean`.
+- [ ] Consulto tipos con `typeof`.
+- [ ] Convierto texto a número con `Number()`.
+- [ ] Distingo una suma de una concatenación.
+- [ ] Construyo mensajes con plantillas de texto.
+- [ ] Puedo explicar el código que escribí.
